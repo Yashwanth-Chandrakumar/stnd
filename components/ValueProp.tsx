@@ -3,7 +3,7 @@ import { Section } from './Section';
 import { Check, Hand } from 'lucide-react';
 
 export const ValueProp: React.FC = () => {
-  const [sliderValue, setSliderValue] = useState(0);
+  const [sliderValue, setSliderValue] = useState(100);
   const [hasInteracted, setHasInteracted] = useState(false);
 
   // Price calculation
@@ -44,7 +44,7 @@ export const ValueProp: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         
         {/* Interactive Visualizer Container */}
-        <div className="order-2 lg:order-1 relative bg-[#222] p-8 rounded-3xl border border-white/5 shadow-2xl overflow-hidden min-h-[640px] flex flex-col justify-between">
+        <div className="order-2 lg:order-1 relative bg-[#222] p-8 rounded-3xl border border-white/5 shadow-2xl overflow-visible min-h-[640px] flex flex-col justify-between">
            
            {/* Header Info */}
            <div className="relative z-10 flex justify-between items-start mb-4">
@@ -145,10 +145,11 @@ export const ValueProp: React.FC = () => {
               {/* Tooltip */}
               {!hasInteracted && (
                 <div 
-                   className="absolute -top-14 flex flex-col items-center animate-bounce pointer-events-none transition-all duration-75 ease-out"
+                   className="absolute -top-10 flex flex-col items-center animate-bounce pointer-events-none transition-all duration-75 ease-out"
                    style={{ 
-                     left: `${sliderValue}%`, 
-                     transform: 'translateX(-50%)' // Centers toolip over the percentage point
+                     left: `calc(${sliderValue}% - 90px)`, 
+                     transform: 'translateX(-50%)', // Centers toolip over the percentage point
+                     zIndex: 9999
                    }}
                 >
                    <div className="bg-stnd-accent text-white text-[10px] font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 whitespace-nowrap">
